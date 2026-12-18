@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ônibus e micro-ônibus seminovos | Rio Negro Transportes</title>
+<meta name="description" content="Ônibus e micro-ônibus usados de frota corporativa, a partir de R$ 105 mil, vendidos direto pela Rio Negro Transportes em Contagem, MG. Veja fotos, preços e agende sua visita.">
+<meta name="theme-color" content="#0b0c0d">
+<!-- Ao publicar: troque pelo domínio definitivo -->
+<link rel="canonical" href="https://seminovos.rionegronet.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Ônibus seminovos da Rio Negro, direto da empresa">
+<meta property="og:description" content="12 modelos de frota corporativa, a partir de R$ 105 mil. Agende sua visita à garagem em Contagem, MG.">
+<meta property="og:image" content="https://seminovos.rionegronet.com.br/assets/img/compartilhar.jpg">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/img/hero.webp" as="image" media="(min-width: 761px)">
+<link rel="preload" href="assets/img/hero-m.webp" as="image" media="(max-width: 760px)">
+<link rel="preload" href="assets/fonts/barlow-condensed-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/estilo.css">
+</head>
+<body>
+<a class="pular" href="#onibus">Ir para os ônibus</a>
+
+<header class="topo">
+  <div class="topo__in">
+    <button class="topo__menu" aria-expanded="false" aria-controls="menu"><svg class="i"><use href="#i-menu"/></svg><span>Menu</span></button>
+    <nav class="topo__nav" id="menu" aria-label="Principal">
+      <a href="#onibus">Ônibus</a>
+      <a href="#empresa">A empresa</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="topo__logo" href="#inicio"><img src="assets/img/logo-negativo.webp" width="456" height="150" alt="Rio Negro Transportes"></a>
+    <div class="topo__acoes">
+      <a class="topo__fone" href="tel:+553133616222"><svg class="i"><use href="#i-fone"/></svg>(31) 3361-6222</a>
+      <a class="btn btn--amarelo btn--p" href="#agendar">Agendar visita</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <picture class="hero__foto">
+      <source media="(max-width: 760px)" srcset="assets/img/hero-m.webp" width="900" height="600">
+      <img src="assets/img/hero.webp" width="1600" height="1200" alt="Comil Campione 3.25 da Rio Negro no pátio da garagem, em Contagem" fetchpriority="high">
+    </picture>
+    <div class="wrap hero__in">
+      <div class="hero__texto">
+        <p class="hero__selo">Seminovos Rio Negro</p>
+        <h1>Ônibus seminovos de frota corporativa, direto da empresa</h1>
+        <p class="hero__sub">Há mais de 50 anos a Rio Negro transporta equipes de grandes empresas. Agora você compra os ônibus da nossa frota, falando direto com quem cuidou deles.</p>
+        <div class="hero__acoes">
+          <a class="btn btn--amarelo" href="#onibus">Ver os ônibus</a>
+          <a class="btn btn--vidro" href="#agendar">Agendar visita</a>
+        </div>
+      </div>
+      <button type="button" class="hero__destaque" data-abrir="campione">
+        <span class="hero__destaque-rot">Na foto</span>
+        <strong>Comil Campione 3.25, 2018/19</strong>
+        <span>5 unidades · a partir de R$ 550.000</span>
+        <span class="hero__destaque-ver">Ver fotos e detalhes<svg class="i" aria-hidden="true"><use href="#i-dir"/></svg></span>
+      </button>
+    </div>
+    <ul class="hero__provas wrap">
+      <li><strong>12 modelos</strong><span>a partir de R$ 105 mil</span></li>
+      <li><strong>Mais de 50 anos</strong><span>de fretamento em Minas</span></li>
+      <li><strong>ISO 9001</strong><span>certificada desde 2009</span></li>
+      <li><strong>Venda direta</strong><span>garagem em Contagem, MG</span></li>
+    </ul>
+  </section>
+
+  <section class="usos wrap" aria-labelledby="t-usos">
+    <h2 id="t-usos" class="h-m">Para que você vai usar o ônibus?</h2>
+    <div class="usos__lista" id="usos"></div>
+  </section>
+
+  <section class="vitrine wrap" id="onibus" aria-label="Ônibus à venda">
+    <div class="vitrine__filtros">
+      <button class="btn btn--linha vitrine__toggle" id="alternar" aria-expanded="true" aria-controls="filtros"><svg class="i"><use href="#i-esq"/></svg><span>Ocultar filtros</span></button>
+      <form class="filtros" id="filtros" aria-label="Filtros">
+        <div class="filtros__cab"><h2>Filtro</h2><button type="button" class="redondo" data-fechar-filtros aria-label="Fechar filtros"><svg class="i"><use href="#i-x"/></svg></button></div>
+        <div id="grupos"></div>
+        <div class="filtros__pe"><button type="button" class="btn btn--amarelo" data-fechar-filtros id="verN">Ver ônibus</button></div>
+      </form>
+    </div>
+    <div class="vitrine__lista">
+      <div class="vitrine__cab">
+        <h2 id="total" aria-live="polite"></h2>
+        <button class="btn btn--linha vitrine__abrir" id="abrirFiltros"><svg class="i"><use href="#i-filtro"/></svg>Filtrar</button>
+        <label class="ordenar"><span>Ordenar</span>
+          <select id="ordem">
+            <option value="novo">Mais novos</option>
+            <option value="barato">Menor preço</option>
+            <option value="caro">Maior preço</option>
+            <option value="lugares">Mais lugares</option>
+          </select><svg class="i"><use href="#i-baixo"/></svg></label>
+      </div>
+      <ul class="fichas" id="fichas" aria-label="Filtros ativos"></ul>
+      <ol class="grade" id="grade"></ol>
+      <div class="vazio" id="vazio" hidden>
+        <p><strong>Nenhum modelo combina com esses filtros.</strong> Conte o que você precisa e a equipe diz o que chega mais perto.</p>
+        <button class="btn btn--linha" type="button" data-limpar>Limpar filtros</button>
+        <a class="btn btn--amarelo" data-zap="sem-resultado">Falar no WhatsApp</a>
+      </div>
+      <p class="nota">Preços a partir de, por unidade, abertos a negociação. A quilometragem é a média do modelo: peça a da unidade que interessar. Disponibilidade sujeita a confirmação.</p>
+      <noscript><p>Para ver os ônibus, ative o JavaScript ou ligue para (31) 3361-6222.</p></noscript>
+    </div>
+  </section>
+
+  <section class="empresa" id="empresa">
+    <div class="empresa__foto"><img src="assets/img/frota.webp" width="1600" height="1066" loading="lazy" alt="Ônibus da Rio Negro alinhados no pátio"></div>
+    <div class="wrap empresa__in">
+      <h2 class="h-g">Você compra de quem usou o ônibus</h2>
+      <p class="empresa__intro">A Rio Negro não é revenda. Somos uma empresa de fretamento de Contagem, e os ônibus desta página são da nossa frota e da Transmoreira, empresa do mesmo grupo.</p>
+      <dl class="provas">
+        <div><dt>Mais de 50 anos</dt><dd>transportando passageiros em Minas Gerais.</dd></div>
+        <div><dt>ISO 9001 desde 2009</dt><dd>Sistema de gestão da qualidade certificado, com validade até maio de 2029.</dd></div>
+        <div><dt>Venda direta</dt><dd>Você vê o ônibus, negocia e fecha com a própria empresa.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="passos wrap" id="como-funciona">
+    <h2 class="h-g">Da escolha à chave na mão</h2>
+    <ol>
+      <li><h3>Escolha o modelo</h3><p>Compare fotos, lugares e preço. Se tiver dúvida, diga no WhatsApp para que vai usar.</p></li>
+      <li><h3>Agende a visita</h3><p>Marque com 5 dias úteis de antecedência, para o ônibus estar separado quando você chegar.</p></li>
+      <li><h3>Veja e dirija</h3><p>Confira o ônibus por dentro e por fora na garagem, em Contagem, e faça o test-drive.</p></li>
+      <li><h3>Feche o negócio</h3><p>Pagamento à vista ou em até 3 parcelas, conforme a negociação.</p></li>
+    </ol>
+  </section>
+
+  <section class="agendar" id="agendar">
+    <div class="wrap agendar__in">
+      <div class="agendar__texto">
+        <h2 class="h-g">Agende sua visita à garagem</h2>
+        <p>Responda em um minuto. A equipe confirma o horário com você pelo WhatsApp.</p>
+        <p class="aviso" id="avisoRecesso" hidden></p>
+        <div class="agendar__bus" id="busForm" hidden></div>
+      </div>
+      <form class="form" id="form" novalidate>
+        <fieldset><legend>O ônibus</legend>
+          <div class="campo"><label for="f-uso">Para que vai usar?</label>
+            <select id="f-uso" name="uso" required><option value="">Escolha</option></select></div>
+          <div class="campo"><label for="f-modelo">Modelo de interesse</label>
+            <select id="f-modelo" name="modelo" required><option value="">Escolha</option><option value="Preciso de indicação">Ainda não sei, quero uma indicação</option></select></div>
+          <div class="campo"><label for="f-qtd">Quantos ônibus?</label>
+            <select id="f-qtd" name="quantidade"><option>1</option><option>2 a 5</option><option>Mais de 5</option></select></div>
+          <div class="campo"><label for="f-pag">Como pretende pagar?</label>
+            <select id="f-pag" name="pagamento" required><option value="">Escolha</option><option>À vista</option><option>Em até 3 parcelas</option><option>Quero conversar</option></select></div>
+        </fieldset>
+        <fieldset><legend>A visita</legend>
+          <div class="campo"><label for="f-data">Melhor data</label>
+            <input type="date" id="f-data" name="data" required aria-describedby="d-data"><small id="d-data"></small></div>
+          <div class="campo"><label for="f-prazo">Precisa do ônibus para quando?</label>
+            <select id="f-prazo" name="prazo" required><option value="">Escolha</option><option>Até 30 dias</option><option>De 30 a 60 dias</option><option>Mais de 60 dias</option><option>Estou pesquisando</option></select></div>
+        </fieldset>
+        <fieldset><legend>Você</legend>
+          <div class="campo"><label for="f-nome">Nome</label><input id="f-nome" name="nome" autocomplete="name" required></div>
+          <div class="campo"><label for="f-fone">WhatsApp</label><input id="f-fone" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(31) 90000-0000" required></div>
+          <div class="campo"><label for="f-cidade">Cidade e estado</label><input id="f-cidade" name="cidade" autocomplete="address-level2" placeholder="Contagem, MG" required></div>
+          <div class="campo"><label for="f-cnpj">CNPJ <span>(opcional)</span></label><input id="f-cnpj" name="cnpj" inputmode="numeric" placeholder="00.000.000/0000-00"></div>
+          <div class="campo"><label for="f-decide">Quem decide a compra?</label>
+            <select id="f-decide" name="decisor" required><option value="">Escolha</option><option>Eu, sou dono ou sócio</option><option>Eu e outra pessoa</option><option>Outra pessoa</option><option>Sou corretor ou intermediário</option></select></div>
+          <div class="campo"><label for="f-exp">Já comprou ônibus usado?</label>
+            <select id="f-exp" name="experiencia" required><option value="">Escolha</option><option>Sim</option><option>Não, será o primeiro</option></select></div>
+        </fieldset>
+        <label class="check"><input type="checkbox" name="novidades" value="Sim"><span>Quero receber novidades de ônibus à venda</span></label>
+        <p class="form__erro" id="erro" role="alert" hidden></p>
+        <button class="btn btn--amarelo btn--g" type="submit" id="enviar">Enviar pedido pelo WhatsApp</button>
+        <p class="form__lgpd">A Rio Negro usa seus dados para responder a este pedido. Para corrigir ou apagar, escreva para <a href="mailto:fale@rionegronet.com.br">fale@rionegronet.com.br</a>.</p>
+      </form>
+      <div class="ok" id="ok" hidden tabindex="-1"><svg class="i"><use href="#i-ok"/></svg><h3 id="okT"></h3><p id="okP"></p><a class="btn btn--linha" id="okZap" target="_blank" rel="noopener">Abrir o WhatsApp</a></div>
+    </div>
+  </section>
+
+  <section class="duvidas wrap" id="duvidas">
+    <h2 class="h-g">Como podemos ajudar você?</h2>
+    <div class="faq">
+      <details><summary>Qual é a quilometragem dos ônibus?</summary><p>Os ônibus de fretamento têm em média 500 mil km rodados. Os urbanos têm em média 800 mil km, e o Paradiso 2006, cerca de 900 mil km. Ao falar com a equipe, peça a quilometragem exata da unidade que interessar.</p></details>
+      <details><summary>O preço pode ser negociado?</summary><p>Sim. Os valores da página são “a partir de” e estão abertos a negociação.</p></details>
+      <details><summary>Posso parcelar?</summary><p>O pagamento pode ser à vista ou em até 3 parcelas, conforme a negociação. Diga no formulário como pretende pagar.</p></details>
+      <details><summary>Como está a documentação? E se houver multa?</summary><p>A situação muda de um ônibus para outro. Peça à equipe a posição de documentos, multas e débitos da unidade que interessar antes de fechar negócio.</p></details>
+      <details><summary>Em que estado estão os ônibus?</summary><p>São ônibus usados, com o desgaste normal de quem trabalhou. Por isso a visita é importante: você confere motor, interior e carroceria antes de fazer uma proposta.</p></details>
+      <details><summary>Não sou de Minas Gerais. Posso comprar?</summary><p>Pode. Se você está longe, a equipe mostra o ônibus por chamada de vídeo, direto da garagem. Depois você visita ou manda alguém de confiança.</p></details>
+      <details><summary>Tem condição para comprar mais de um?</summary><p>Tem conversa. Vários modelos têm mais de uma unidade igual, e a compra em lote abre espaço para negociar preço e prazo. Informe a quantidade no formulário.</p></details>
+    </div>
+    <div class="atalhos">
+      <a data-zap="atalho"><svg class="i"><use href="#i-zap"/></svg><strong>WhatsApp</strong><span>Tire dúvidas com a equipe.</span></a>
+      <a data-zap="lote"><svg class="i"><use href="#i-bus"/></svg><strong>Compra em lote</strong><span>Duas unidades ou mais? Peça uma proposta.</span></a>
+      <a href="#agendar"><svg class="i"><use href="#i-volante"/></svg><strong>Test-drive</strong><span>Agende sua visita à garagem.</span></a>
+    </div>
+  </section>
+
+  <section class="local wrap" id="local">
+    <div>
+      <h2 class="h-g">Av. Doutor Antônio Chagas Diniz, 1232<br>Cidade Industrial, Contagem, MG</h2>
+      <p>CEP 32210-160. Visitas somente com horário marcado.</p>
+      <a class="btn btn--linha" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Av.+Doutor+Ant%C3%B4nio+Chagas+Diniz,+1232,+Contagem+-+MG,+32210-160"><svg class="i"><use href="#i-pino"/></svg>Como chegar</a>
+    </div>
+    <iframe title="Mapa da garagem da Rio Negro em Contagem" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Av.+Doutor+Ant%C3%B4nio+Chagas+Diniz,+1232,+Contagem+-+MG,+32210-160&z=15&output=embed"></iframe>
+  </section>
+</main>
+
+<footer class="rodape">
+  <a class="rodape__topo" href="#inicio"><svg class="i"><use href="#i-cima"/></svg>Voltar ao topo</a>
+  <div class="wrap">
+    <div class="rodape__cols">
+      <div><img src="assets/img/logo-negativo.webp" width="456" height="150" loading="lazy" alt="Rio Negro Transportes"><p>Fretamento corporativo em Minas Gerais há mais de 50 anos.</p></div>
+      <div><h3>Seminovos</h3><a href="#onibus">Ônibus à venda</a><a href="#agendar">Agendar visita</a><a href="#como-funciona">Como funciona</a><a href="#duvidas">Dúvidas</a></div>
+      <div><h3>Contato</h3><a href="tel:+553133616222">(31) 3361-6222</a><a href="mailto:fale@rionegronet.com.br">fale@rionegronet.com.br</a><a href="#local">Endereço e mapa</a></div>
+      <div><h3>Rio Negro</h3><a href="https://rionegronet.com.br/" target="_blank" rel="noopener">Site da empresa</a><a href="https://www.instagram.com/rionegrotransportes/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/rio-negro-transportes/" target="_blank" rel="noopener">LinkedIn</a></div>
+    </div>
+    <p class="rodape__legal">© 2026 Rio Negro Transportes. CNPJ 08.642.410/0001-48. As marcas dos fabricantes citados pertencem aos seus donos e identificam apenas os veículos à venda.</p>
+  </div>
+</footer>
+
+<a class="ajuda" data-zap="flutuante"><span><strong>Precisa de ajuda?</strong>Fale com a equipe no WhatsApp</span><i><svg class="i"><use href="#i-zap"/></svg></i></a>
+<div class="barra"><a class="btn btn--linha" data-zap="barra"><svg class="i"><use href="#i-zap"/></svg>WhatsApp</a><a class="btn btn--amarelo" href="#agendar">Agendar visita</a></div>
+
+<dialog class="det" id="det" aria-labelledby="detNome"></dialog>
+
+<svg hidden xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-fone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 20l1.2-4A8.3 8.3 0 1 1 8.300 19z"/><path d="M9 8.200c-.8 3 3.300 7.300 6.500 6.700l.5-1.600-2-1-1 .9c-1-.4-1.800-1.200-2.200-2.200l.9-1-1-2z" style="fill:currentColor;stroke:none"/></symbol>
+  <symbol id="i-esq" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-dir" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-baixo" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+  <symbol id="i-cima" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M4 12.500l5.500 5.500L20 7"/></symbol>
+  <symbol id="i-filtro" viewBox="0 0 24 24"><path d="M3 7h10M19 7h2M3 17h2M11 17h10"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></symbol>
+  <symbol id="i-bus" viewBox="0 0 24 24"><path d="M3 6.500A1.500 1.500 0 0 1 4.500 5H18l3 7v5H3zM3 12h18M9 5v7M14.500 5v7"/><circle cx="7.500" cy="17.500" r="2"/><circle cx="16.500" cy="17.500" r="2"/></symbol>
+  <symbol id="i-preco" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 7z"/><circle cx="7.500" cy="8.500" r="1.300"/></symbol>
+  <symbol id="i-ano" viewBox="0 0 24 24"><path d="M4 5h16v15H4zM4 10h16M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-banco" viewBox="0 0 24 24"><path d="M7 3l2 11h8M6 18h11M9 14l-1 4M17 14v7"/></symbol>
+  <symbol id="i-ar" viewBox="0 0 24 24"><path d="M12 3v18M4 7.500l16 9M20 7.500l-16 9M9.500 4.500L12 7l2.500-2.500M9.500 19.500L12 17l2.500 2.500"/></symbol>
+  <symbol id="i-carroceria" viewBox="0 0 24 24"><path d="M5 4h14v14H5zM5 12h14M7 18v3M17 18v3"/><path d="M8 15h.01M16 15h.01"/></symbol>
+  <symbol id="i-volante" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.300"/><path d="M3.500 10.500L9.800 12M20.500 10.500L14.200 12M12 14.300V21"/></symbol>
+  <symbol id="i-pino" viewBox="0 0 24 24"><path d="M12 21s7-6.500 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" style="fill:currentColor"/></symbol>
+</svg>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/veiculos.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

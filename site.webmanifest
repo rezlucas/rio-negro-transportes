@@ -1,0 +1,19 @@
+{
+  "name": "Seminovos Rio Negro",
+  "short_name": "Rio Negro",
+  "icons": [
+    {
+      "src": "assets/img/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/img/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#0b0c0d",
+  "background_color": "#0b0c0d",
+  "display": "browser"
+}
