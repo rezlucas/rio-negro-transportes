@@ -6,9 +6,9 @@ window.RN_CONFIG = {
   // URL do Web App do Apps Script da planilha "Tegrus <> Rio Negro: Acompanhamento de leads" (termina em /exec).
   // Preenchida: as respostas vão para a planilha e o WhatsApp abre com elas escritas.
   // Vazia: só o WhatsApp.
-  leadEndpoint: "",
+  leadEndpoint: "https://script.google.com/macros/s/AKfycbyPORlpKri74gF5TsMXePg1qis2HEifdCWg4ygdmorsKAQH6KlJYAw9w5P8x0B0vvHNGQ/exec",
   // Chave do formulário: na planilha, menu Rio Negro > Mostrar chave do formulário.
-  leadChave: "",
+  leadChave: "21180050-4705-4315-99f2-b55b1199d129",
 
   // Tradução das respostas da página para as opções da aba "Listas" da planilha.
   // Resposta que não está aqui vai como foi escrita; se não bater com a lista, o script a põe em Observações.
