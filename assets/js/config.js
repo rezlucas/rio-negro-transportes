@@ -23,7 +23,7 @@ window.RN_CONFIG = {
   },
 
   // ID do Google Tag Manager (GTM-XXXXXXX). Vazio: nenhum rastreamento e nenhum aviso de cookies.
-  gtmId: "",
+  gtmId: "GTM-MQG2FW9T",
 
   // Agenda de visitas: dias da semana (0 = domingo, 2 = terça, 3 = quarta) e horário
   diasDeVisita: [2, 3],
