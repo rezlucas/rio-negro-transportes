@@ -198,7 +198,7 @@ input[type=checkbox]:checked{background-color:var(--amarelo);border-color:var(--
 .form fieldset{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;margin-bottom:34px;min-width:0}
 .form legend{font:600 24px/1.2 var(--titulo);padding:0;margin-bottom:14px}
 .campo{min-width:0}
-.campo--largo{grid-column:1/-1}
+.isca{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .campo label{display:block;font-weight:500;font-size:15px;margin-bottom:6px}
 .campo label span,.campo small{color:var(--texto);font-weight:400;font-size:14px}
 .campo small{display:block;margin-top:6px}

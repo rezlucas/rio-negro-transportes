@@ -16,7 +16,7 @@ As fotos de cada modelo ficam em `assets/img/fotos/<id>-<n>.webp`, com a miniatu
 
 ## Planilha de leads
 
-O formulário grava cada pedido na planilha e abre o WhatsApp com as respostas escritas. A ligação com a planilha é o script `integracao/planilha-leads.gs`, que se instala na própria planilha (o passo a passo está no começo do arquivo). A URL que ele gera vai em `leadEndpoint`, no `config.js`. Sem essa URL, o formulário só abre o WhatsApp.
+O formulário grava cada pedido na planilha "Acompanhamento de leads" e abre o WhatsApp com as respostas escritas. Quem recebe é o Apps Script da própria planilha (função `doPost`). No `config.js` vão a URL do Web App (`leadEndpoint`), a chave do formulário (`leadChave`, no menu Rio Negro > Mostrar chave do formulário) e a tradução das respostas para as opções da aba Listas (`planilha`). Sem a URL, o formulário só abre o WhatsApp.
 
 ## Ver no computador
 

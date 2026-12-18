@@ -234,8 +234,19 @@
     erro("");
     const d = Object.fromEntries(new FormData(form)); d.novidades = d.novidades || "Não";
     const vid = $("#f-modelo").selectedOptions[0].dataset.id || "";
-    const lead = { ...d, veiculo_id: vid, ...origem, enviado_em: new Date().toISOString(), pagina: location.origin + location.pathname };
-    const txt = `Olá! Quero agendar uma visita à garagem.\n\nModelo: ${d.modelo}\nQuantidade: ${d.quantidade}\nUso: ${d.uso}\nPagamento: ${d.pagamento}\nData: ${d.data.split("-").reverse().join("/")}\nPrazo de compra: ${d.prazo}\n\nNome: ${d.nome}\nWhatsApp: ${d.whatsapp}\nCidade: ${d.cidade}${d.cnpj_cpf ? `\nCNPJ/CPF: ${d.cnpj_cpf}` : ""}\nDecisão: ${d.decisor}\nTempo no transporte: ${d.tempo_transporte}\nJá comprou ônibus usado: ${d.experiencia}\nReceber novidades: ${d.novidades}` + ref(vid);
+    // Formato que o script da planilha espera (doPost em "Acompanhamento de leads")
+    const P = C.planilha || {}, lista = (campo, v) => (P[campo] && P[campo][v]) || v, veic = V.find(x => x.id === vid);
+    const lead = {
+      chave: C.leadChave, site_empresa: d.site_empresa || "",
+      nome: d.nome, whatsapp: d.whatsapp, cidade: d.cidade, empresa: d.empresa, documento: d.cnpj_cpf,
+      publico: lista("publico", d.uso), veiculo: veic ? veic.planilha || titulo(veic) : d.modelo,
+      quantidade: { "1": 1, "2 a 5": 2, "Mais de 5": 6 }[d.quantidade] || 1,
+      pagamento: lista("pagamento", d.pagamento), prazo: lista("prazo", d.prazo), decisor: lista("decisor", d.decisor), visita: "Sim",
+      tempo_mercado: lista("tempo_mercado", d.tempo_transporte), ja_comprou: lista("ja_comprou", d.experiencia),
+      data_visita: d.data.split("-").reverse().join("/"), utm_source: origem.utm_source || "", utm_campaign: origem.utm_campaign || "",
+      mensagem: [d.quantidade !== "1" && "Quantidade: " + d.quantidade, "Receber novidades: " + d.novidades, "Ref.: " + codigo() + (vid ? "/" + vid : "")].filter(Boolean).join(" | ")
+    };
+    const txt = `Olá! Quero agendar uma visita à garagem.\n\nModelo: ${d.modelo}\nQuantidade: ${d.quantidade}\nUso: ${d.uso}\nPagamento: ${d.pagamento}\nData: ${d.data.split("-").reverse().join("/")}\nPrazo de compra: ${d.prazo}\n\nNome: ${d.nome}\nWhatsApp: ${d.whatsapp}\nCidade: ${d.cidade}${d.empresa ? `\nEmpresa: ${d.empresa}` : ""}${d.cnpj_cpf ? `\nCNPJ/CPF: ${d.cnpj_cpf}` : ""}\nDecisão: ${d.decisor}\nTempo no transporte: ${d.tempo_transporte}\nJá comprou ônibus usado: ${d.experiencia}\nReceber novidades: ${d.novidades}` + ref(vid);
     // A planilha recebe em segundo plano (no-cors: o Apps Script não responde CORS) e o WhatsApp
     // abre no mesmo clique, para o navegador não bloquear a janela.
     if (C.leadEndpoint) try { fetch(C.leadEndpoint, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(lead) }).catch(() => {}); } catch {}

@@ -163,14 +163,16 @@
           <div class="campo"><label for="f-nome">Nome</label><input id="f-nome" name="nome" autocomplete="name" required></div>
           <div class="campo"><label for="f-fone">WhatsApp</label><input id="f-fone" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(31) 90000-0000" required></div>
           <div class="campo"><label for="f-cidade">Cidade e estado</label><input id="f-cidade" name="cidade" autocomplete="address-level2" placeholder="Contagem, MG" required></div>
+          <div class="campo"><label for="f-empresa">Empresa <span>(opcional)</span></label><input id="f-empresa" name="empresa" autocomplete="organization"></div>
+          <div class="campo"><label for="f-doc">CNPJ ou CPF <span>(opcional)</span></label><input id="f-doc" name="cnpj_cpf" inputmode="numeric" placeholder="Só os números"></div>
           <div class="campo"><label for="f-decide">Quem decide a compra?</label>
             <select id="f-decide" name="decisor" required><option value="">Escolha</option><option>Eu, sou dono ou sócio</option><option>Eu e outra pessoa</option><option>Outra pessoa</option><option>Sou corretor ou intermediário</option></select></div>
           <div class="campo"><label for="f-exp">Já comprou ônibus usado?</label>
             <select id="f-exp" name="experiencia" required><option value="">Escolha</option><option>Sim</option><option>Não, será o primeiro</option></select></div>
           <div class="campo"><label for="f-tempo">Há quanto tempo atua no transporte?</label>
             <select id="f-tempo" name="tempo_transporte" required><option value="">Escolha</option><option>Ainda não atuo, vou começar agora</option><option>Menos de 2 anos</option><option>De 2 a 5 anos</option><option>De 5 a 10 anos</option><option>Mais de 10 anos</option><option>Não se aplica (uso próprio, como motor home)</option></select></div>
-          <div class="campo campo--largo"><label for="f-doc">CNPJ ou CPF <span>(opcional)</span></label><input id="f-doc" name="cnpj_cpf" inputmode="numeric" placeholder="Só os números"></div>
         </fieldset>
+        <div class="isca" aria-hidden="true"><label>Site da empresa<input name="site_empresa" tabindex="-1" autocomplete="off"></label></div>
         <label class="check"><input type="checkbox" name="novidades" value="Sim"><span>Quero receber novidades de ônibus à venda</span></label>
         <p class="form__erro" id="erro" role="alert" hidden></p>
         <button class="btn btn--amarelo btn--g" type="submit" id="enviar">Enviar pedido pelo WhatsApp</button>
