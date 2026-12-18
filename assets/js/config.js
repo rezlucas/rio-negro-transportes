@@ -1,10 +1,11 @@
 /* Configuração da página. É o único arquivo a mexer para publicar. */
 window.RN_CONFIG = {
-  // WhatsApp com DDI e DDD, só números. O (31) 3361-6222 aparece com o ícone do WhatsApp na traseira dos ônibus.
-  whatsapp: "553133616222",
+  // WhatsApp de vendas, com DDI e DDD, só números: (31) 99152-0067.
+  whatsapp: "5531991520067",
 
-  // URL que recebe o formulário (ex.: Web App do Google Apps Script ligado à planilha de leads).
-  // Vazio: o pedido é enviado por WhatsApp, com todas as respostas já escritas.
+  // URL do Web App do Google Apps Script ligado à planilha de leads (veja integracao/planilha-leads.gs).
+  // Preenchida: as respostas vão para a planilha e o WhatsApp abre com elas escritas.
+  // Vazia: só o WhatsApp.
   leadEndpoint: "",
 
   // ID do Google Tag Manager (GTM-XXXXXXX). Vazio: nenhum rastreamento e nenhum aviso de cookies.

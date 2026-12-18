@@ -1,8 +1,10 @@
 /* Estoque. Para tirar um modelo do ar, mude `unidades` para 0.
-   null = informação que a Rio Negro ainda não confirmou (a página mostra "a confirmar"). */
+   null = informação que a Rio Negro ainda não confirmou (a página mostra "a confirmar").
+   km aceita um número (média) ou uma faixa: [350000, 400000].
+   Fora da página por falta de dados (preço, ano, lugares, km e fotos): LO-916 2013/14, LO-916 2014 e Agrale MA 9.2 2015. */
 window.RN_VEICULOS = [
   { id: "campione", nome: "Comil Campione 3.25", chassi: "Volkswagen", carroceria: "Comil", tipo: "onibus",
-    ano: "2018/19", anoNum: 2019, lugares: null, ar: true, km: null, unidades: 5, preco: 550000,
+    ano: "2018/19", anoNum: 2019, lugares: 49, ar: true, km: [350000, 400000], unidades: 5, preco: 550000,
     operacao: "Fretamento", frota: "Rio Negro", usos: ["fretamento"], fotos: 8, recorte: [900, 631],
     resumo: "O ônibus grande mais novo da lista, com ar-condicionado e cinco unidades." },
 
@@ -12,7 +14,7 @@ window.RN_VEICULOS = [
     resumo: "Tração 4x4 para estrada de terra, mina e zona rural." },
 
   { id: "volare-2019", nome: "Volare Off Road 4x4", chassi: "Volare", carroceria: "Volare", tipo: "micro",
-    ano: "2018/19", anoNum: 2019, lugares: null, ar: null, km: null, unidades: 1, preco: 350000,
+    ano: "2018/19", anoNum: 2019, lugares: 21, ar: null, km: 285000, unidades: 1, preco: 350000,
     operacao: "Fretamento", frota: "Rio Negro", usos: ["fretamento", "escolar", "turismo", "motorhome", "agro"], fotos: 8, video: "assets/video/volare-2019.mp4", recorte: [701, 342],
     resumo: "O mesmo 4x4, por um valor de entrada menor. Unidade única." },
 
@@ -54,7 +56,12 @@ window.RN_VEICULOS = [
   { id: "torino", nome: "Marcopolo Torino", chassi: "Mercedes-Benz OF-1722", carroceria: "Marcopolo", tipo: "urbano",
     ano: "2011/12", anoNum: 2012, lugares: 38, ar: null, km: 800000, unidades: 10, preco: 105000,
     operacao: "Urbano", frota: "Transmoreira, do mesmo grupo", usos: ["motorhome"], fotos: 6, recorte: [900, 486],
-    resumo: "O menor preço da lista. Ônibus urbano que pode servir de base para motor home." },
+    resumo: "Ônibus urbano em dez unidades. Pode servir de base para motor home." },
+
+  { id: "torino-2008", nome: "Marcopolo Torino", chassi: "Mercedes-Benz OF-1722", carroceria: "Marcopolo", tipo: "urbano",
+    ano: "2008", anoNum: 2008, lugares: 38, ar: null, km: 800000, unidades: 1, preco: 90000,
+    operacao: "Urbano", frota: "Transmoreira, do mesmo grupo", usos: ["motorhome"], fotos: 0,
+    resumo: "O menor preço da lista. Unidade única, boa base para motor home." },
 
   { id: "paradiso", nome: "Marcopolo Paradiso R", chassi: "Mercedes-Benz O-500 RSD", carroceria: "Marcopolo", tipo: "onibus",
     ano: "2006", anoNum: 2006, lugares: 46, ar: null, km: 900000, unidades: 1, preco: 250000,

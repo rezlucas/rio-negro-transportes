@@ -4,7 +4,7 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const ico = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
   const brl = n => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
-  const milKm = n => `${Math.round(n / 1000)} mil km`;
+  const milKm = n => Array.isArray(n) ? `${Math.round(n[0] / 1000)} a ${Math.round(n[1] / 1000)} mil km` : `${Math.round(n / 1000)} mil km`;
   const nomeUso = id => USOS.find(u => u.id === id).nome;
   const TIPOS = { micro: "Micro-ônibus", onibus: "Ônibus", urbano: "Ônibus urbano" };
   const arTxt = v => v.ar === true ? "Com ar" : v.ar === false ? "Sem ar" : null;
@@ -136,7 +136,7 @@
   function abrir(id, deLink) {
     const v = V.find(x => x.id === id); if (!v) return;
     atual = v; gatilho = deLink ? null : (document.activeElement && document.activeElement.closest("[data-abrir]")) || $(`.card [data-abrir="${id}"]`); const m = midias(v), conf = "A confirmar com a equipe";
-    const specs = [["Unidades", v.unidades], ["Ano", v.ano], ["Lugares", v.lugares || conf], ["Ar-condicionado", v.ar === null ? conf : v.ar ? "Sim" : "Não"], ["Quilometragem média", v.km ? v.km.toLocaleString("pt-BR") + " km" : conf], ["Chassi", v.chassi], ["Carroceria", v.carroceria], ["Uso na frota", v.operacao], ["Frota", v.frota], ["Indicado para", v.usos.map(nomeUso).join(", ")]];
+    const specs = [["Unidades", v.unidades], ["Ano", v.ano], ["Lugares", v.lugares || conf], ["Ar-condicionado", v.ar === null ? conf : v.ar ? "Sim" : "Não"], [Array.isArray(v.km) ? "Quilometragem" : "Quilometragem média", Array.isArray(v.km) ? v.km.map(n => n.toLocaleString("pt-BR")).join(" a ") + " km" : v.km ? v.km.toLocaleString("pt-BR") + " km" : conf], ["Chassi", v.chassi], ["Carroceria", v.carroceria], ["Uso na frota", v.operacao], ["Frota", v.frota], ["Indicado para", v.usos.map(nomeUso).join(", ")]];
     const galeria = m.length
       ? `<div class="det__palco"><button type="button" class="redondo det__ant" aria-label="Foto anterior">${ico("esq")}</button><button type="button" class="redondo det__prox" aria-label="Próxima foto">${ico("dir")}</button><span class="det__cont"></span></div>
          <div class="det__minis">${m.map((x, i) => `<button type="button" data-i="${i}" aria-label="${x.v ? "Ver vídeo" : "Ver foto " + (i + 1)}">${x.v ? ico("play") : `<img src="${x.f}-mini.webp" alt="" loading="lazy">`}</button>`).join("")}</div>`
@@ -210,14 +210,16 @@
     const corte = n.length < 11 ? 6 : 7;
     return `(${n.slice(0, 2)}) ${n.slice(2, corte)}${n.length > corte ? "-" + n.slice(corte) : ""}`;
   });
-  mascara($("#f-cnpj"), n => n.slice(0, 14).replace(/^(\d{2})(\d)/, "$1.$2").replace(/^(\d{2}\.\d{3})(\d)/, "$1.$2").replace(/^(\d{2}\.\d{3}\.\d{3})(\d)/, "$1/$2").replace(/(\/\d{4})(\d)/, "$1-$2"));
-  if (C.leadEndpoint) $("#enviar").textContent = "Pedir agendamento";
+  // até 11 números, CPF (000.000.000-00); acima disso, CNPJ (00.000.000/0000-00)
+  mascara($("#f-doc"), n => (n = n.slice(0, 14)).length <= 11
+    ? n.replace(/^(\d{3})(\d)/, "$1.$2").replace(/^(\d{3}\.\d{3})(\d)/, "$1.$2").replace(/^(\d{3}\.\d{3}\.\d{3})(\d)/, "$1-$2")
+    : n.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{0,2})/, (_, a, b, c, d, e) => `${a}.${b}.${c}/${d}${e ? "-" + e : ""}`));
 
   const problema = el => {
     const v = el.value.trim();
     if (el.required && !v) return "Preencha os campos destacados para enviar.";
     if (el.id === "f-fone" && v.replace(/\D/g, "").length < 10) return "Confira o WhatsApp: informe DDD e número.";
-    if (el.id === "f-cnpj" && v && v.replace(/\D/g, "").length !== 14) return "O CNPJ tem 14 números. Confira ou deixe em branco.";
+    if (el.id === "f-doc" && v && ![11, 14].includes(v.replace(/\D/g, "").length)) return "Confira o documento: o CPF tem 11 números e o CNPJ, 14. Ou deixe em branco.";
     if (el.id === "f-data" && v < el.min) return `Escolha uma data a partir de ${br(el.min)}.`;
     if (el.id === "f-data" && !util(new Date(v + "T12:00"))) return "Não há visitas nessa data. Escolha outro dia útil.";
     return "";
@@ -225,7 +227,7 @@
   const campos = $$("input:not([type=checkbox]),select", form);
   const erro = t => { $("#erro").textContent = t; $("#erro").hidden = !t; };
   campos.forEach(c => c.addEventListener("change", () => { if (c.getAttribute("aria-invalid") === "true" && !problema(c)) c.removeAttribute("aria-invalid"); }));
-  form.addEventListener("submit", async e => {
+  form.addEventListener("submit", e => {
     e.preventDefault();
     const ruins = campos.filter(c => { const p = problema(c); if (p) c.setAttribute("aria-invalid", "true"); else c.removeAttribute("aria-invalid"); return p; });
     if (ruins.length) { erro(problema(ruins[0])); ruins[0].focus(); return; }
@@ -233,17 +235,14 @@
     const d = Object.fromEntries(new FormData(form)); d.novidades = d.novidades || "Não";
     const vid = $("#f-modelo").selectedOptions[0].dataset.id || "";
     const lead = { ...d, veiculo_id: vid, ...origem, enviado_em: new Date().toISOString(), pagina: location.origin + location.pathname };
-    const txt = `Olá! Quero agendar uma visita à garagem.\n\nModelo: ${d.modelo}\nQuantidade: ${d.quantidade}\nUso: ${d.uso}\nPagamento: ${d.pagamento}\nData: ${d.data.split("-").reverse().join("/")}\nPrazo de compra: ${d.prazo}\n\nNome: ${d.nome}\nWhatsApp: ${d.whatsapp}\nCidade: ${d.cidade}${d.cnpj ? `\nCNPJ: ${d.cnpj}` : ""}\nDecisão: ${d.decisor}\nJá comprou ônibus usado: ${d.experiencia}\nReceber novidades: ${d.novidades}` + ref(vid);
-    let t = "Falta só enviar a mensagem", p = "Abrimos o WhatsApp com suas respostas já escritas. Toque em enviar para a equipe receber o pedido. Se a conversa não abriu, use o botão abaixo.";
-    if (C.leadEndpoint) {
-      const b = $("#enviar"), rot = b.textContent; b.disabled = true; b.textContent = "Enviando…";
-      try {
-        // text/plain evita o preflight, que o Apps Script não responde
-        const r = await fetch(C.leadEndpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(lead) });
-        if (!r.ok) throw new Error(r.status);
-        t = "Pedido recebido"; p = `A equipe vai chamar você no WhatsApp ${d.whatsapp} para confirmar a visita.`;
-      } catch { b.disabled = false; b.textContent = rot; erro("O pedido não foi enviado. Tente de novo ou fale com a gente pelo WhatsApp (31) 3361-6222."); return; }
-    } else window.open(zap(txt), "_blank", "noopener");
+    const txt = `Olá! Quero agendar uma visita à garagem.\n\nModelo: ${d.modelo}\nQuantidade: ${d.quantidade}\nUso: ${d.uso}\nPagamento: ${d.pagamento}\nData: ${d.data.split("-").reverse().join("/")}\nPrazo de compra: ${d.prazo}\n\nNome: ${d.nome}\nWhatsApp: ${d.whatsapp}\nCidade: ${d.cidade}${d.cnpj_cpf ? `\nCNPJ/CPF: ${d.cnpj_cpf}` : ""}\nDecisão: ${d.decisor}\nTempo no transporte: ${d.tempo_transporte}\nJá comprou ônibus usado: ${d.experiencia}\nReceber novidades: ${d.novidades}` + ref(vid);
+    // A planilha recebe em segundo plano (no-cors: o Apps Script não responde CORS) e o WhatsApp
+    // abre no mesmo clique, para o navegador não bloquear a janela.
+    if (C.leadEndpoint) try { fetch(C.leadEndpoint, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(lead) }).catch(() => {}); } catch {}
+    window.open(zap(txt), "_blank", "noopener");
+    const t = "Falta só enviar a mensagem", p = C.leadEndpoint
+      ? "Registramos seu pedido e abrimos o WhatsApp com as respostas já escritas. Toque em enviar para falar direto com a equipe. Se a conversa não abriu, use o botão abaixo."
+      : "Abrimos o WhatsApp com suas respostas já escritas. Toque em enviar para a equipe receber o pedido. Se a conversa não abriu, use o botão abaixo.";
     evento("pedido_visita", { veiculo: vid, uso: d.uso, quantidade: d.quantidade, pagamento: d.pagamento, origem: codigo() });
     form.hidden = true; $("#okT").textContent = t; $("#okP").textContent = p; $("#okZap").href = zap(txt); $("#ok").hidden = false; $("#ok").focus();
   });
