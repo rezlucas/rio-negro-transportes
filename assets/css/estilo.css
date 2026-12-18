@@ -30,12 +30,12 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .h-g{font:500 clamp(32px,3.5vw,46px)/1.12 var(--titulo);text-wrap:balance}
 .h-m{font:500 clamp(27px,2.5vw,34px)/1.15 var(--titulo)}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 30px;border-radius:99px;border:1px solid transparent;font-weight:600;line-height:1.2;text-decoration:none;text-align:center;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 30px 13px;border-radius:99px;border:1px solid transparent;font-weight:600;line-height:1.2;text-decoration:none;text-align:center;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
 .btn--amarelo{background:var(--amarelo);color:var(--preto)}
 .btn--amarelo:hover{background:var(--amarelo2)}
 .btn--linha{border-color:var(--borda);background:var(--branco)}
 .btn--linha:hover{border-color:var(--tinta);background:var(--gelo)}
-.btn--p{min-height:44px;padding:8px 22px}
+.btn--p{min-height:44px;padding:6px 22px 9px}
 .btn--g{width:100%;min-height:58px;font-size:18px}
 .redondo{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--branco)}
 .redondo:hover{background:var(--gelo)}
