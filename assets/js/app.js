@@ -185,8 +185,11 @@
   const noRecesso = s => s >= C.recesso.inicio && s <= C.recesso.fim;
   const util = d => { const s = iso(d); return d.getDay() % 6 !== 0 && !noRecesso(s) && !C.feriados.includes(s); };
   const min = new Date(); for (let n = 0; n < C.antecedenciaDiasUteis;) { min.setDate(min.getDate() + 1); if (util(min)) n++; }
-  $("#f-data").min = iso(min);
-  $("#d-data").textContent = `De segunda a sexta, a partir de ${br(iso(min))}.`;
+  // Só terças e quartas (C.diasDeVisita) que não caem em feriado ou recesso, depois da antecedência
+  const semana = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"], datas = [];
+  for (const d = new Date(min); datas.length < 8; d.setDate(d.getDate() + 1)) if (util(d) && C.diasDeVisita.includes(d.getDay())) datas.push(new Date(d));
+  $("#f-data").insertAdjacentHTML("beforeend", datas.map(d => `<option value="${iso(d)}">${semana[d.getDay()][0].toUpperCase() + semana[d.getDay()].slice(1)}, ${br(iso(d))}</option>`).join(""));
+  $("#d-data").textContent = `Terças e quartas, ${C.horarioDeVisita}.`;
   if (noRecesso(iso(new Date()))) {
     const a = $("#avisoRecesso"), volta = new Date(C.recesso.fim + "T12:00");
     do volta.setDate(volta.getDate() + 1); while (!util(volta));
@@ -220,8 +223,6 @@
     if (el.required && !v) return "Preencha os campos destacados para enviar.";
     if (el.id === "f-fone" && v.replace(/\D/g, "").length < 10) return "Confira o WhatsApp: informe DDD e número.";
     if (el.id === "f-doc" && v && ![11, 14].includes(v.replace(/\D/g, "").length)) return "Confira o documento: o CPF tem 11 números e o CNPJ, 14. Ou deixe em branco.";
-    if (el.id === "f-data" && v < el.min) return `Escolha uma data a partir de ${br(el.min)}.`;
-    if (el.id === "f-data" && !util(new Date(v + "T12:00"))) return "Não há visitas nessa data. Escolha outro dia útil.";
     return "";
   };
   const campos = $$("input:not([type=checkbox]),select", form);
@@ -239,14 +240,14 @@
     const lead = {
       chave: C.leadChave, site_empresa: d.site_empresa || "",
       nome: d.nome, whatsapp: d.whatsapp, cidade: d.cidade, empresa: d.empresa, documento: d.cnpj_cpf,
-      publico: lista("publico", d.uso), veiculo: veic ? veic.planilha || titulo(veic) : d.modelo,
+      publico: lista("publico", d.uso), veiculo: veic ? veic.planilha || titulo(veic) : "",
       quantidade: { "1": 1, "2 a 5": 2, "Mais de 5": 6 }[d.quantidade] || 1,
       pagamento: lista("pagamento", d.pagamento), prazo: lista("prazo", d.prazo), decisor: lista("decisor", d.decisor), visita: "Sim",
       tempo_mercado: lista("tempo_mercado", d.tempo_transporte), ja_comprou: lista("ja_comprou", d.experiencia),
-      data_visita: d.data.split("-").reverse().join("/"), utm_source: origem.utm_source || "", utm_campaign: origem.utm_campaign || "",
-      mensagem: [d.quantidade !== "1" && "Quantidade: " + d.quantidade, "Receber novidades: " + d.novidades, "Ref.: " + codigo() + (vid ? "/" + vid : "")].filter(Boolean).join(" | ")
+      data_visita: `${$("#f-data").selectedOptions[0].text}, ${C.horarioDeVisita}`, utm_source: origem.utm_source || "", utm_campaign: origem.utm_campaign || "",
+      mensagem: [!veic && "Modelo: " + d.modelo, d.quantidade !== "1" && "Quantidade: " + d.quantidade, "Quem decide: " + d.decisor, "Receber novidades: " + d.novidades, "Ref.: " + codigo() + (vid ? "/" + vid : "")].filter(Boolean).join(" | ")
     };
-    const txt = `Olá! Quero agendar uma visita à garagem.\n\nModelo: ${d.modelo}\nQuantidade: ${d.quantidade}\nUso: ${d.uso}\nPagamento: ${d.pagamento}\nData: ${d.data.split("-").reverse().join("/")}\nPrazo de compra: ${d.prazo}\n\nNome: ${d.nome}\nWhatsApp: ${d.whatsapp}\nCidade: ${d.cidade}${d.empresa ? `\nEmpresa: ${d.empresa}` : ""}${d.cnpj_cpf ? `\nCNPJ/CPF: ${d.cnpj_cpf}` : ""}\nDecisão: ${d.decisor}\nTempo no transporte: ${d.tempo_transporte}\nJá comprou ônibus usado: ${d.experiencia}\nReceber novidades: ${d.novidades}` + ref(vid);
+    const txt = `Olá! Quero agendar uma visita à garagem.\n\nModelo: ${d.modelo}\nQuantidade: ${d.quantidade}\nUso: ${d.uso}\nPagamento: ${d.pagamento}\nData: ${$("#f-data").selectedOptions[0].text.toLowerCase()}, ${C.horarioDeVisita}\nPrazo de compra: ${d.prazo}\n\nNome: ${d.nome}\nWhatsApp: ${d.whatsapp}\nCidade: ${d.cidade}${d.empresa ? `\nEmpresa: ${d.empresa}` : ""}${d.cnpj_cpf ? `\nCNPJ/CPF: ${d.cnpj_cpf}` : ""}\nDecisão: ${d.decisor}\nTempo no transporte: ${d.tempo_transporte}\nJá comprou ônibus usado: ${d.experiencia}\nReceber novidades: ${d.novidades}` + ref(vid);
     // A planilha recebe em segundo plano (no-cors: o Apps Script não responde CORS) e o WhatsApp
     // abre no mesmo clique, para o navegador não bloquear a janela.
     if (C.leadEndpoint) try { fetch(C.leadEndpoint, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(lead) }).catch(() => {}); } catch {}
